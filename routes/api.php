@@ -66,6 +66,7 @@ Route::middleware('auth:sanctum')->group(function () {
        Route::apiResource('vendors', VendorController::class);
        Route::apiResource('products', ProductController::class);
        Route::apiResource('customers', CustomerController::class);
+       Route::apiResource('customers-tester', CustomerController::class);
 
 
 });
