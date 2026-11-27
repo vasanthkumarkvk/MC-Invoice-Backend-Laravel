@@ -13,14 +13,10 @@ use App\Http\Controllers\HsnController;
 
 
 
-
-
-
-
 // Public routes
 Route::post('/request-otp', [AuthController::class, 'requestOtp']);
 Route::post('/register', [AuthController::class, 'register']);
-Route::post('/login', [AuthController::class, 'login']); // supports password or OTP
+Route::post('/login', [AuthController::class, 'login']); 
 Route::get('/hsn/search', [HsnController::class, 'search']);
 
 Route::middleware('auth:sanctum')->group(function () {
@@ -47,6 +43,10 @@ Route::middleware('auth:sanctum')->group(function () {
    
          // Product routes
        Route::post('products/check-unique', [ProductController::class, 'checkUnique']);
+// 🚨 'admin/' nu munnadi podaadhinga, 'vendors/verify-gstin' nu mattum podunga
+     
+  Route::post('vendors/verify-gstin', [VendorController::class, 'verifyGstin']);
+
        // Vendors
       
        Route::post('vendors/check-unique', [VendorController::class, 'checkUnique']);
@@ -60,7 +60,7 @@ Route::middleware('auth:sanctum')->group(function () {
        Route::post('invoices/check-number', [InvoiceController::class, 'checkInvoiceNumber']);
        Route::patch('invoices/{id}/status', [InvoiceController::class, 'updateStatus']);
        Route::apiResource('invoices', InvoiceController::class);
-       Route::apiResource('quotations', QuotationController::class);
+       Route::apiResource('quotations', QuotationController::class); 
        Route::apiResource('invoice-prefixes',InvoicePrefixController::class);
        Route::apiResource('purchases', PurchaseController::class);
        Route::apiResource('vendors', VendorController::class);
@@ -69,6 +69,8 @@ Route::middleware('auth:sanctum')->group(function () {
 
 
 });
+
+
 
 
 

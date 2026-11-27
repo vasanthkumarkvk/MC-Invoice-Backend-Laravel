@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
 use Carbon\Carbon;
 use App\Helpers\WhatsAppHelper;
-use Illuminate\Support\Facades\Log;   // <-- ADD THIS LINE
+use Illuminate\Support\Facades\Log;  
 
 class AuthController extends Controller
 {
